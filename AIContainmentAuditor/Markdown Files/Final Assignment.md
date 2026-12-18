@@ -72,4 +72,8 @@ So I opted to go with the agent suggestion on that
 
 ![[Pasted image 20261218064214.png]]
 
+one weakness of developing the C# code behind this is that AI often can't understand the nuance regarding these underlying regulations, as well as how it can apply to specific businesses and the unique challenges that each individual unique business faces. The existing structure is very impractical for a production-grade application, but it's sufficient for now as a proof of concept: these things can be automated, and implementing controls like this can streamline the process to develop systems that can support organizations undergoing these AI implementation or optimization processes. However, it really is impractical without the guidance of individuals or a team of individuals who have:
 
+- expertise regarding the underlying regulations
+- expertise regarding the technical requirements required to develop a system like this
+- expertise regarding the individual business as well

@@ -8,8 +8,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="ComplianceProfiles\" />
-      <Folder Include="DisclosurePolicies\" />
       <Folder Include="Engine\" />
       <Folder Include="Markdown Files\" />
       <Folder Include="ReportRenderers\" />
