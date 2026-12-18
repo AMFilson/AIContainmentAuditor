@@ -56,5 +56,20 @@ Initial Working Tree
 ![](Pasted%20image%2020261218052803.png)
 another thing that I really loved about this process of building this application thus far is this: given the level of context that I provided and the stage that I provided this context in, the AI agent that I was using to assist me in the development process was able to identify key areas where we could implement object-oriented programming principles to optimize the application and produce opportunities where the application actually aligns with business use cases to save time on programming, to save time on redundancy and repeated lines of code as well.
 
-Chosen Working Tree:
+Final Working Tree:
 ![](Pasted%20image%2020261218061434.png)
+At the stage I'm at in development, now that I had my initial working tree finalized, it was a matter of producing boilerplate. Again, it's frankly a massive amount of code, and I did use AI assistance to write boilerplate, but not much of it. Really, it was more so just for guidance in terms of the structure and any potential properties that I may be missing.
+
+One funny enough thing that did come up while I was actually doing this was that, during the process of creating properties with getters and setters, I noticed that it was using getters but it wasn't using setters. Instead, it was using `init` because it wanted these properties to be initialized once and only once, and to ensure that nobody can come and maliciously set the value of the property to something else.
+
+When I was provided with that suggestion, I actually pushed back a little bit. I wanted to understand why I was using `init` versus using a setter and just turning that setter private (so that it can't be accessed and modified by any external individuals who don't have the source code).
+
+Then it actually introduced me to a piece of history, which I really appreciated: C# actually introduced `init`. Prior to that, using a getter and a private setter paired with a constructor was actually the standard object-oriented way to stop outside code from changing a property.
+
+The issue with my thesis was that, using the pre-C# 9 method of using a getter and a private setter, every single field would need to be passed into a constructor in the exact same positional order. This is fine for small objects, but quickly becomes complex and disorienting when you're working with an object that has 10 or 20 more parameters being defined.
+
+So I opted to go with the agent suggestion on that
+
+![[Pasted image 20261218064214.png]]
+
+
