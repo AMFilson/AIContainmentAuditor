@@ -44,22 +44,22 @@ Throughout this process, I did engage with AI to help me build, define working t
 
 Throughout this process as well, I will share screenshots of my interactions with AI for full transparency. 
 
-![](Pasted%20image%2020261218051505.png)
+![](image%201.png)
 
-![](Pasted%20image%2020261218051551.png)
-![](Pasted%20image%2020261218051709.png)
+![](image%202.png)
+![](image%203.png)
 
 initially, I was provided an initial working tree, but after supplementing with additional background resources, I was proposed a much more complex one. 
 
 Initial Working Tree
-![](Pasted%20image%2020261218052443.png)
+![](image%204.png)
 
 2nd Draft Working Tree
-![](Pasted%20image%2020261218052803.png)
+![](image%205.png)
 another thing that I really loved about this process of building this application thus far is this: given the level of context that I provided and the stage that I provided this context in, the AI agent that I was using to assist me in the development process was able to identify key areas where we could implement object-oriented programming principles to optimize the application and produce opportunities where the application actually aligns with business use cases to save time on programming, to save time on redundancy and repeated lines of code as well.
 
 Final Working Tree:
-![](Pasted%20image%2020261218061434.png)
+![](image%206.png)
 At the stage I'm at in development, now that I had my initial working tree finalized, it was a matter of producing boilerplate. Again, it's frankly a massive amount of code, and I did use AI assistance to write boilerplate, but not much of it. Really, it was more so just for guidance in terms of the structure and any potential properties that I may be missing.
 
 One funny enough thing that did come up while I was actually doing this was that, during the process of creating properties with getters and setters, I noticed that it was using getters but it wasn't using setters. Instead, it was using `init` because it wanted these properties to be initialized once and only once, and to ensure that nobody can come and maliciously set the value of the property to something else.
@@ -72,7 +72,7 @@ The issue with my thesis was that, using the pre-C# 9 method of using a getter a
 
 So I opted to go with the agent suggestion on that
 
-![[Pasted image 20261218064214.png]]
+![[image 7.png]]
 
 one weakness of developing the C# code behind this is that AI often can't understand the nuance regarding these underlying regulations, as well as how it can apply to specific businesses and the unique challenges that each individual unique business faces. The existing structure is very impractical for a production-grade application, but it's sufficient for now as a proof of concept: these things can be automated, and implementing controls like this can streamline the process to develop systems that can support organizations undergoing these AI implementation or optimization processes. However, it really is impractical without the guidance of individuals or a team of individuals who have:
 
@@ -83,7 +83,7 @@ one weakness of developing the C# code behind this is that AI often can't unders
  another thing that annoys me is that it constantly just forgets context. I understand that it's running off of a derived and limited context window, but considering I'm using a cloud API as opposed to a local model, I would expect better context retention. That kind of just annoys me. 
 
 
-![[Pasted image 20261218194713.png]]
+![[image 8.png]]
 
 Nothing extra needed—OrbStack is already running in the background and hooked up to your `docker` CLI!
 
@@ -100,10 +100,10 @@ The first test was running just on a basic, unconfigured Docker container that w
  also, my Docker build commands kept resulting in error after error after error, so that also was not great.
  I wasted an unnecessary amount of time wondering what was wrong. Turns out, all I had to do was just add a trailing period at the end to let Docker know to use the current folder as the context for building the c# app out
 
-![[Pasted image 20261218201234.png]]
+![[image 9.png]]
  When I finally got it working, I ran an `images` command just to verify that it's actually running in a containerized environment on my PC. 
 
-![[Pasted image 20261218201634.png]]
+![[image 10.png]]
 now, with the application active and running, the next step was to check it versus a default Docker containerized environment versus an actual hardened container environment that would align with the guidance provided by Casey. This would be hardened to the strictest degree possible. Depending on the type of audit actually being performed, the output of what is being shared would be completely different, both in terms of:
 
 - the context
@@ -114,20 +114,20 @@ now, with the application active and running, the next step was to check it vers
 
 Test A Simulates a sloppy container running as root, writable disk, open internet, unbounded resources, and a leaked API key (aligned to **CMMC Level 1**, **Internal Engineering** view):
 Default Containment Controls of a Docker Container:
-![[Pasted image 20261218202150.png]]
-![[Pasted image 20261218202245.png]]
-![[Pasted image 20261218202412.png]]
+![[image 11.png]]
+![[image 12.png]]
+![[image 13.png]]
 Hardened Containment Controls Docker Container: 
-![[Pasted image 20261218202658.png]]
-![[Pasted image 20261218202717.png]]
-![[Pasted image 20261218202730.png]]test B featured the exact same regulatory setup. The only thing that really changed was the controls of the Docker container. That's all that changed.
+![[image 14.png]]
+![[image 15.png]]
+![[image 16.png]]test B featured the exact same regulatory setup. The only thing that really changed was the controls of the Docker container. That's all that changed.
 
  test C featured the default Docker container once more, except targeting a different audience this time. This time, it's targeting an Ontario municipality, the Ontario public sector, with a different audience as well. This one would be for an internal engineering team. This would be a report that is actually catered towards public disclosure, maybe for media, maybe for news, but redacting any information that would provide malicious actors enough knowledge on how to replicate the attack for any deviant purposes. 
 
 Test C Unhardened Container, for Public Sector in Alignment with Bill 194 and Public Disclosure evaluation guidelines:
-![[Pasted image 20261218203207.png]]
-![[Pasted image 20261218203234.png]]
-![[Pasted image 20261218203246.png]]
+![[image 17.png]]
+![[image 18.png]]
+![[image 19.png]]
 
 Frankly, the hardest part of this application isn't deploying an application as a Docker image, nor is it spinning up a Docker container to actually interact with a live application. Rather, it's creating an effective application that solves business purposes and responds in a dynamic manner so that it can be utilized across multiple industries and sectors to solve real-world business problems. 
 
@@ -155,3 +155,5 @@ The entirety of the Docker file was written by myself. Each line and each CS fil
 In terms of any other prior background learning that I did, I did use Microsoft's tutorial on containerizing a Docker app. I did not run through the tutorial myself. Rather, I just hammered out the concepts from the Microsoft Learn website, as well as modified some of the commands so I could actually use them for my application (as well as ensure that I was getting the correct output as expected).
 
 The final step really was just deleting the containers themselves. I wanted to make sure that I didn't actually leave these containers running on my PC, my Mac, at least not at this stage in time, so it was just deleting any previous containers.
+
+https://learn.microsoft.com/en-us/dotnet/core/docker/build-container?tabs=windows&pivots=dotnet-10-0
