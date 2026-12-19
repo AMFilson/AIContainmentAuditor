@@ -78,4 +78,24 @@ one weakness of developing the C# code behind this is that AI often can't unders
 - expertise regarding the technical requirements required to develop a system like this
 - expertise regarding the individual business as well
 
- another thing that annoys me is that it constantly just forgets context. I understand that it's running off of a derived and limited context window, but considering I'm using a cloud API as opposed to a local model, I would expect better performance. That kind of just annoys me. 
+ another thing that annoys me is that it constantly just forgets context. I understand that it's running off of a derived and limited context window, but considering I'm using a cloud API as opposed to a local model, I would expect better context retention. That kind of just annoys me. 
+
+
+![[Pasted image 20261218194713.png]]
+
+Nothing extra needed—OrbStack is already running in the background and hooked up to your `docker` CLI!
+
+When you run `docker build -t caisi-auditor:1.0 .` and `docker run ...` in Rider's terminal, OrbStack handles everything automatically. If you open the **OrbStack** app afterward, you'll see `caisi-auditor:1.0` sitting right there under **Images** (with its size, layers, and architecture).
+
+ funny enough, the Docker aspect of this program was actually the easiest part. It was really just a couple lines of code. Originally, I spun up a Docker file in Rider, and it auto-generated the file for me, which was super sweet, but I ended up going with a different version that just simplifies the process from a four-stage process into a two-stage one. 
+
+ now, it was just a matter of having OrbStack open on my PC, running it in the background, and then CDing into the AI Containment Auditor folder in my terminal. Then, just running some commands in order to actually build the Docker image and then run the various different types of tests for different types of Docker containers configured to different levels of containment.
+
+ of course, me being me, I naturally forgot to actually `cd` into the appropriate folder, so it wasn't able to find my Docker file, and I wasted an unnecessary amount of time looking for it.
+
+The first test was running just on a basic, unconfigured Docker container that would be set up by default. Nothing special about it. There were no security parameters in place whatsoever. 
+
+ also, my Docker build commands kept resulting in error after error after error, so that also was not great.
+ I wasted an unnecessary amount of time wondering what was wrong. Turns out, all I had to do was just add a trailing period at the end to let Docker know to use the current folder as the context for building the c# app out
+
+![[Pasted image 20261218201234.png]]

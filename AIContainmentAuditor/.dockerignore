@@ -1,0 +1,17 @@
+#
+ # File: .dockerignore
+ # Date: Dec 18th 2026
+ # Author: Andrew Filson Jr
+ # Desc: a hidden file containing all variables that should be out of docker build context, 
+ #       not sure if this will also mean it wont be pushed to git by default
+ #
+# Keep local build artifacts, Git history, and assignment notes/screenshots out of the Docker build context.
+bin/
+obj/
+.git/
+.vs/
+.idea/
+Markdown Files/
+*.md
+*.png
+*.jpg
