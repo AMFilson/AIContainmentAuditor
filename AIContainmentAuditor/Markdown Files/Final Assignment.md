@@ -24,6 +24,8 @@ I also opted to use OrbStack rather than native Docker Desktop, simply because i
 
 Also, I think this is very important for me, simply because, while I understand the concept of working in a virtual machine and the value of that experience, I do want to be able to natively work on my Mac for my full stack of applications, development tools, and programming. 
 
+
+
 the fundamental basis for this application and its design will be two articles, as opposed to one. One that I'm using is going to be the Technical Guidelines for AI Agent Containment, developed by the Canadian AI Safety Institute and just recently released on November 28, 2026. I'm using this because this guideline provides explicit outlines and practical measures for organizations of all different sizes and industry backgrounds to implement AI agent containment systems and minimize AI safety risks within their organization, as well as any organizations they do business with and may contain, own, manage, or modify the sensitive or classified information being provided through their engagement. Additionally, I'm also relying upon an article from ISED called "What Information Should AI Evaluators Share?" It's a blog post, part of a series from members of the Network of Advanced AI Measurement, Evaluation, and Science, known as the AAIMES network, on the best practices for AI evaluations. The reason I'm using this is because I believe this will help to supplement the actual auditing and report aspect of this program, including sufficient details on:
 
 - what is being tested
@@ -99,3 +101,57 @@ The first test was running just on a basic, unconfigured Docker container that w
  I wasted an unnecessary amount of time wondering what was wrong. Turns out, all I had to do was just add a trailing period at the end to let Docker know to use the current folder as the context for building the c# app out
 
 ![[Pasted image 20261218201234.png]]
+ When I finally got it working, I ran an `images` command just to verify that it's actually running in a containerized environment on my PC. 
+
+![[Pasted image 20261218201634.png]]
+now, with the application active and running, the next step was to check it versus a default Docker containerized environment versus an actual hardened container environment that would align with the guidance provided by Casey. This would be hardened to the strictest degree possible. Depending on the type of audit actually being performed, the output of what is being shared would be completely different, both in terms of:
+
+- the context
+- the client party
+- the sector
+- the level of granularity in terms of the details being provided
+- how it would align with the regulatory requirements of CMMC level 1
+
+Test A Simulates a sloppy container running as root, writable disk, open internet, unbounded resources, and a leaked API key (aligned to **CMMC Level 1**, **Internal Engineering** view):
+Default Containment Controls of a Docker Container:
+![[Pasted image 20261218202150.png]]
+![[Pasted image 20261218202245.png]]
+![[Pasted image 20261218202412.png]]
+Hardened Containment Controls Docker Container: 
+![[Pasted image 20261218202658.png]]
+![[Pasted image 20261218202717.png]]
+![[Pasted image 20261218202730.png]]test B featured the exact same regulatory setup. The only thing that really changed was the controls of the Docker container. That's all that changed.
+
+ test C featured the default Docker container once more, except targeting a different audience this time. This time, it's targeting an Ontario municipality, the Ontario public sector, with a different audience as well. This one would be for an internal engineering team. This would be a report that is actually catered towards public disclosure, maybe for media, maybe for news, but redacting any information that would provide malicious actors enough knowledge on how to replicate the attack for any deviant purposes. 
+
+Test C Unhardened Container, for Public Sector in Alignment with Bill 194 and Public Disclosure evaluation guidelines:
+![[Pasted image 20261218203207.png]]
+![[Pasted image 20261218203234.png]]
+![[Pasted image 20261218203246.png]]
+
+Frankly, the hardest part of this application isn't deploying an application as a Docker image, nor is it spinning up a Docker container to actually interact with a live application. Rather, it's creating an effective application that solves business purposes and responds in a dynamic manner so that it can be utilized across multiple industries and sectors to solve real-world business problems. 
+
+In my opinion, Docker is actually pretty fantastic. It's simple to use, and it's lightweight, especially when run on the correct architecture, like using an alternative application like OrbStack. I love that it works with multiple operating systems as well. This is something that could actually scale to production, given enough time to:
+
+- genuinely properly review all output
+- get subject matter experts on the development team
+- continue to review and revise the output
+- translate it from a terminal and console application into a fully developed application front end as well
+
+This would also serve to solve significant problems that industries like the public sector, private sector, and defense sector are facing right now when it comes to AI security and AI security implementation. Again, it would require an extreme amount of actual nuance, overview, reviews, and revisions to be ready to be used to test, evaluate, and audit these AI systems in a practical and more automated manner than currently exists today.
+
+Docker was very easy and very simple to actually apply to install on my MacBook. 
+
+I do like what I selected because it's valuable and it does scale. I believe that if I continue to work in this direction, I would genuinely be able to carve out a niche for myself and potentially turn this into a small business too, where I could turn a tidy sum, or align the business with my existing industry in order to generate revenue, or at least create opportunities for revenue generation for the college, and contribute back to the school that I love so much and the community that I am blessed enough to live in every single day. 
+
+ in terms of using and learning Docker, I did have some previous familiarity with Docker because I've been quite the fanatic about cryptocurrency and blockchain technology. Oftentimes, interfacing with that technology would involve spinning up Docker containers, creating nodes, and interacting with networks of other nodes.
+
+It was really more so just a bit of review in that aspect, understanding once more the intricacies of each line of code and how it contributes to the output and performance you get, and actually containerizing a C# application. The amount of code to write for the C# application was frankly insane, so I did have to use AI generation. I used Gemini Neon at medium weight for my AI output.
+
+The entirety of the Docker file was written by myself. Each line and each CS file was reviewed for accuracy, appropriate commenting, and explicit commenting as well, to ensure that the results can be replicated and that this program can continue to be modified, refined, and updated (if I choose to actually pursue it as a potential application to supplement my existing needs in my work). 
+
+ I did choose a Docker application because I value the aspects of immutability and packaging applications into.
+
+In terms of any other prior background learning that I did, I did use Microsoft's tutorial on containerizing a Docker app. I did not run through the tutorial myself. Rather, I just hammered out the concepts from the Microsoft Learn website, as well as modified some of the commands so I could actually use them for my application (as well as ensure that I was getting the correct output as expected).
+
+The final step really was just deleting the containers themselves. I wanted to make sure that I didn't actually leave these containers running on my PC, my Mac, at least not at this stage in time, so it was just deleting any previous containers.
