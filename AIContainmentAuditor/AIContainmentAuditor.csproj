@@ -8,9 +8,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="Engine\" />
       <Folder Include="Markdown Files\" />
-      <Folder Include="ReportRenderers\" />
     </ItemGroup>
 
 </Project>

@@ -77,3 +77,5 @@ one weakness of developing the C# code behind this is that AI often can't unders
 - expertise regarding the underlying regulations
 - expertise regarding the technical requirements required to develop a system like this
 - expertise regarding the individual business as well
+
+ another thing that annoys me is that it constantly just forgets context. I understand that it's running off of a derived and limited context window, but considering I'm using a cloud API as opposed to a local model, I would expect better performance. That kind of just annoys me. 
